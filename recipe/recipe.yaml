@@ -51,7 +51,9 @@ tests:
     requirements:
       run:
         - pytest
-        - netcdf4
+        # "netcdf4" not available on win-arm64 -> SciPy reader as fallback
+        - if: not (win and arm64)
+          then: netcdf4
     script:
       - pytest
 
